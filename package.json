@@ -1,0 +1,19 @@
+{
+  "name": "cabin-christmas-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8777",
+    "snapshot": "node scripts/snapshot.mjs",
+    "example": "python scripts/make_example.py && node scripts/snapshot.mjs",
+    "db:local": "wrangler d1 execute cabin-christmas --local --file schema.sql",
+    "db:remote": "wrangler d1 execute cabin-christmas --remote --file schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.163.0"
+  }
+}

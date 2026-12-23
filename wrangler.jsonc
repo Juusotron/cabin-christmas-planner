@@ -1,0 +1,27 @@
+{
+  // One public Worker: static pages from ./site, plus /data.json (built from the
+  // planning workbook in Google Drive) and /api/* (shift bookings).
+  "name": "cabin-christmas-planner",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-26",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/data.json", "/api/*"] },
+
+  // Shift bookings made on the page (schema.sql). Create the database with
+  //   npx wrangler d1 create cabin-christmas
+  // and paste the id it prints here. Booking also needs the secret FAMILY_CODE;
+  // without it the page is read-only.
+  "d1_databases": [{ "binding": "DB", "database_name": "cabin-christmas", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID" }],
+
+  // Optional: serve from your own hostname instead of *.workers.dev.
+  // "routes": [{ "pattern": "christmas.example.com", "custom_domain": true }],
+
+  "vars": {
+    // The id of your planning workbook in Google Drive: a Google Sheet or an
+    // uploaded .xlsx, shared (viewer) with your service account. Empty = the
+    // page serves the bundled site/snapshot.json.
+    "DRIVE_FILE_ID": ""
+  },
+  "observability": { "enabled": true }
+}

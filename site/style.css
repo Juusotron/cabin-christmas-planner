@@ -1,0 +1,191 @@
+:root {
+  --bg: #f6f1e6;
+  --card: #fffdf8;
+  --ink: #2a2924;
+  --muted: #6d675a;
+  --line: #e2d9c5;
+  --green: #1d4a39;
+  --green-soft: #e3ece3;
+  --red: #9e2a2f;
+  --red-soft: #f6e3e1;
+  --gold: #b98f2f;
+  --gold-soft: #f6ecd2;
+  --blue: #3d5f78;
+  --blue-soft: #e2eaf0;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.2; margin: 0; }
+a { color: var(--green); }
+
+/* ---------- header ---------- */
+.top {
+  background-color: var(--green);
+  background-image:
+    radial-gradient(circle at 12% 30%, rgba(255,255,255,.55) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 31% 72%, rgba(255,255,255,.4) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 54% 22%, rgba(255,255,255,.45) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 73% 64%, rgba(255,255,255,.5) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 90% 34%, rgba(255,255,255,.4) 0 1px, transparent 1.6px);
+  background-size: 260px 90px;
+  color: #fbf7ee;
+  border-bottom: 4px solid var(--red);
+}
+.top-inner, .tabs-inner, main, .foot { width: min(100% - 2rem, 940px); margin-inline: auto; }
+.top-inner { display: flex; align-items: center; gap: .9rem; padding: 1.3rem 0 1.2rem; }
+.top h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); letter-spacing: -.01em; }
+.sub { margin: .15rem 0 0; color: #d7e2d6; font-size: .95rem; }
+
+/* ---------- tabs ---------- */
+.tabs { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); }
+.tabs-inner { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+.tabs-inner::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none; padding: .85rem .9rem; min-height: 44px;
+  color: var(--muted); text-decoration: none; font-weight: 600; font-size: .98rem;
+  border-bottom: 3px solid transparent;
+}
+.tabs a[aria-current="page"] { color: var(--red); border-bottom-color: var(--red); }
+
+main { padding: 1.4rem 0 2.5rem; }
+.foot { padding: 0 0 2rem; color: var(--muted); font-size: .85rem; }
+
+/* ---------- shared ---------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+.toolbar h2 { font-size: 1.45rem; }
+.toolbar .tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+label.pick { font-size: .92rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+select, input[type="number"] {
+  font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; min-height: 44px;
+}
+input[type="number"] { width: 5rem; }
+button, .btn {
+  font: inherit; font-weight: 600; cursor: pointer; min-height: 44px;
+  background: var(--card); color: var(--green);
+  border: 1px solid var(--green); border-radius: 8px; padding: .45rem .9rem; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+button:hover, .btn:hover { background: var(--green-soft); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 1.1rem; overflow: hidden; }
+.card > h3 {
+  font-size: 1.15rem; padding: .7rem 1rem; background: var(--green-soft); color: var(--green);
+  border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .2rem .6rem; align-items: baseline;
+}
+.card > h3 .special { color: var(--red); font-style: italic; font-weight: 400; }
+.card.today { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-soft); }
+.card.today > h3::after { content: "tänään"; margin-left: auto; font: 600 .75rem "Segoe UI", system-ui, sans-serif; color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.pad { padding: .9rem 1rem; }
+.empty { color: var(--muted); font-style: italic; }
+.note { color: var(--muted); font-size: .92rem; }
+.hint { color: var(--muted); font-size: .92rem; margin: 0 0 1rem; }
+
+.chip { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .1rem .5rem; border-radius: 99px; vertical-align: .1em; margin-right: .35rem; }
+.chip-ateria { background: var(--gold-soft); color: #7a5a12; }
+.chip-sauna { background: var(--red-soft); color: var(--red); }
+.chip-muu { background: var(--blue-soft); color: var(--blue); }
+.me { background: var(--gold-soft); border-radius: 4px; padding: 0 .25em; font-weight: 700; }
+
+/* ---------- timetable ---------- */
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 6.4rem 1fr; gap: .25rem .8rem; padding: .7rem 1rem; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--green); white-space: nowrap; }
+.row .title { font-weight: 600; }
+.row .detail { font-size: .95rem; }
+.row.dim { opacity: .45; }
+.row.mine { background: linear-gradient(90deg, var(--gold-soft), transparent 55%); }
+.roles { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: .92rem; margin-top: .15rem; }
+.roles .lbl, .lbl { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-right: .3rem; }
+
+/* ---------- tables ---------- */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.daystart td { border-top: 2px solid var(--green); }
+td.day { font-weight: 600; color: var(--green); white-space: nowrap; }
+td.open { color: var(--red); font-style: italic; }
+
+/* ---------- saunas ---------- */
+.saunas { display: grid; grid-template-columns: 1fr 1fr; }
+.saunas > div { padding: .8rem 1rem; }
+.saunas > div + div { border-left: 1px solid var(--line); }
+.saunas h4 { margin: 0 0 .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--red); }
+.shift { padding: .35rem 0; }
+.shift .time { font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+
+/* ---------- recipes ---------- */
+.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.recipe-list a { display: block; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); min-height: 44px; }
+.recipe-list a:hover { border-color: var(--green); }
+.recipe-list strong { font-family: Georgia, serif; font-size: 1.1rem; color: var(--green); display: block; }
+.recipe h2 { font-size: 1.8rem; color: var(--green); margin-bottom: .3rem; }
+.recipe-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.1rem; align-items: start; }
+.ingredients { list-style: none; margin: 0; padding: 0; }
+.ingredients li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .6rem; padding: .35rem 0; border-top: 1px solid var(--line); }
+.ingredients li:first-child { border-top: 0; }
+.ingredients .amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.steps { margin: 0; padding-left: 1.3rem; }
+.steps li { margin-bottom: .55rem; }
+.portions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .6rem 0 1rem; }
+
+/* ---------- shopping ---------- */
+.shop { list-style: none; margin: 0; padding: 0; }
+.shop li { border-top: 1px solid var(--line); }
+.shop li:first-child { border-top: 0; }
+.shop label { display: grid; grid-template-columns: 1.6rem 6rem 1fr; gap: .5rem; align-items: baseline; padding: .6rem 1rem; cursor: pointer; min-height: 44px; }
+.shop input { width: 1.15rem; height: 1.15rem; accent-color: var(--green); align-self: center; }
+.shop .amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.shop input:checked ~ span { color: var(--muted); text-decoration: line-through; }
+.shop small { color: var(--muted); display: block; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .row { grid-template-columns: 1fr; }
+  .recipe-cols, .saunas { grid-template-columns: 1fr; }
+  .saunas > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; font-size: 11.5pt; }
+  .tabs, .tools, .foot, .no-print { display: none !important; }
+  .top { background: none; color: #000; border-bottom: 2px solid #000; }
+  .top-inner { padding: 0 0 .4rem; }
+  .top h1 { font-size: 18pt; }
+  .sub { color: #333; }
+  main { width: 100%; padding: .8rem 0 0; }
+  .card { border-color: #999; break-inside: avoid; }
+  .card > h3 { background: none; color: #000; border-bottom-color: #999; }
+  .card.today { box-shadow: none; border-color: #999; }
+  .card.today > h3::after { content: none; }
+  .row.dim { opacity: 1; }
+  .row.mine { background: none; }
+  .row, .shop label { padding-top: .3rem; padding-bottom: .3rem; min-height: 0; }
+  .shop input { appearance: none; border: 1px solid #000; border-radius: 2px; }
+  a { color: #000; text-decoration: none; }
+  tr { break-inside: avoid; }
+}
+
+/* Bookings made on the page */
+.flash { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--radius); padding: .5rem .8rem; margin: 0 0 1rem; }
+button.book, button.x { font-size: .8rem; padding: .05rem .5rem; font-style: normal; vertical-align: .05em; }
+button.x { padding: 0 .4rem; color: var(--red); }
+.bookform { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; }
+.bookform fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: .3rem .7rem .5rem; margin: 0; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.bookform legend { color: var(--muted); font-size: .85rem; padding: 0 .3rem; }
+.bookform input[type="time"] { font: inherit; padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+.parts { list-style: none; margin: .15rem 0 0; padding: 0; }
+.parts li { padding: .3rem 0; border-top: 1px dotted var(--line); }
+.parts li:first-child { border-top: 0; padding-top: 0; }
